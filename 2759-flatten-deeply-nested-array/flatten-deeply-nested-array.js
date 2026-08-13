@@ -5,18 +5,19 @@
  */
 var flat = function (arr, n) {
     
-    if ( n == 0) return arr;
-    if (  !Array.isArray(arr) ){
-        return arr
-    }
-    const result =[]
-    for( let i=0; i<arr.length; i++){
-        if (Array.isArray(arr[i])){
-           result.push(...flat(arr[i],n-1))
-        }else{
-            result.push(arr[i])
+    let result = arr;
+
+    while(n>0){
+        const val= []
+        for ( let i=0; i< result.length;i++){
+            if ( Array.isArray(result[i])){
+                val.push(...result[i]);
+            }else{
+                val.push(result[i]);
+            }
         }
-        
+        n= n-1;
+        result= val;
     }
     return result;
     
